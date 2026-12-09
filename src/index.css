@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #d4d4d4;
+  --color-card: #050505;
+  --color-card-foreground: #e5e5e5;
+  --color-popover: #0a0a0a;
+  --color-popover-foreground: #e5e5e5;
+
+  /* Carleton crimson accent */
+  --color-accent-neon: #d71920;
+
+  --color-primary: #d71920;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #171717;
+  --color-secondary-foreground: #fafafa;
+
+  --color-muted: #262626;
+  --color-muted-foreground: #737373;
+
+  --color-border: #262626;
+  --color-input: #171717;
+  --color-ring: #d71920;
+  --radius: 0rem; /* Sharp edges */
+
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .glitch-hover:hover {
+    animation: glitch-anim 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    color: var(--color-accent-neon);
+  }
+}
+
+.home-backdrop {
+  filter: grayscale(25%) sepia(45%) saturate(125%) contrast(115%) hue-rotate(320deg);
+}
+
+.evidence-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.evidence-track {
+  display: flex;
+  width: max-content;
+  animation: evidence-scroll 90s linear infinite;
+  will-change: transform;
+}
+
+.evidence-sequence {
+  display: flex;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@keyframes evidence-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes glitch-anim {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    transform: translate(-1px, -1px);
+  }
+  60% {
+    transform: translate(2px, 1px);
+  }
+  80% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
