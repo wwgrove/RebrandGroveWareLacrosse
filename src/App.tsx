@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { HashRouter, Routes, Route, NavLink } from "react-router";
-import { SITE_LOGO_SRC } from "./constants/assets";
 import backgroundVideo from "./imports/KGDvF1UBHEry7.mp4";
 
 const evidencePhotoModules = import.meta.glob("./assets/hero/*.webp", {
@@ -20,7 +19,6 @@ function Navigation() {
         to="/"
         className="hover:text-white transition-colors shrink-0 flex items-center gap-2"
       >
-        <img src={SITE_LOGO_SRC} alt="GroveWare logo" className="w-4 h-4 object-contain" />
         <span>[ G R O V E W A R E ]</span>
       </NavLink>
       <div className="flex gap-4 md:gap-12">
